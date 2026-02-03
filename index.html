@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Хаадын Урилга</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #3b2f2f, #0d0705);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Candle flicker */
+body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,200,120,0.15), transparent 60%);
+    animation: flicker 3s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.4; }
+    50% { opacity: 0.6; }
+    100% { opacity: 0.45; }
+}
+
+/* Cover */
+.cover {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#1a0f0a, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+.cover button {
+    background: none;
+    border: 2px solid #d2b48c;
+    color: #d2b48c;
+    padding: 18px 36px;
+    font-size: 22px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    font-family: 'IM Fell English SC', serif;
+}
+
+/* Scroll */
+.scroll {
+    width: 720px;
+    max-width: 90%;
+    background: linear-gradient(180deg, #f5e6c8, #e6d2a4);
+    padding: 60px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.3),
+                0 30px 70px rgba(0,0,0,0.7);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 2.5s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.scroll.open { transform: scaleY(1); }
+
+.scroll::before,
+.scroll::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 26px;
+    background: #d2b48c;
+    border-radius: 50%;
+}
+.scroll::before { top: -18px; }
+.scroll::after { bottom: -18px; }
+
+h1 {
+    font-family: 'IM Fell English SC', serif;
+    text-align: center;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+.seal {
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+    font-size: 14px;
+}
+
+.content {
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.highlight {
+    font-weight: 600;
+    font-size: 20px;
+    margin: 25px 0;
+}
+
+.mountain {
+    text-align: center;
+    font-size: 22px;
+    margin: 30px 0;
+}
+
+.accept {
+    display: block;
+    margin: 40px auto 0;
+    padding: 14px 34px;
+    font-size: 18px;
+    background: none;
+    border: 2px solid #5a2b1b;
+    cursor: pointer;
+    font-family: 'IM Fell English SC', serif;
+}
+
+.footer {
+    text-align: right;
+    margin-top: 40px;
+    font-style: italic;
+}
+
+.wax {
+    margin: 40px auto 0;
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle, #8b0000, #4b0000);
+    border-radius: 50%;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IM Fell English SC', serif;
+    color: #f5d6c6;
+    font-size: 28px;
+}
+
+/* Messenger horse */
+.messenger {
+    position: fixed;
+    bottom: 120px;
+    left: -200px;
+    display: none;
+    z-index: 10;
+}
+
+.horse {
+    font-size: 80px;
+    animation: horseRun 2s ease-out forwards;
+}
+
+@keyframes horseRun {
+    to { transform: translateX(130vw); }
+}
+
+/* Shake */
+.scroll.shake {
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+}
+
+/* Mountains */
+.mountains {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(to top, #000, transparent),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200'><path d='M0 200 L150 80 L300 160 L450 60 L600 140 L750 70 L900 160 L1000 100 L1000 200 Z' fill='black'/></svg>");
+    background-size: cover;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cover">
+    <button onclick="openInvite()">ИЛЧИЙН ЗАХИДАЛЫГ НЭЭХ</button>
+</div>
+
+<div class="scroll" id="scroll">
+    <h1>ХАНХҮҮН УРИЛГА</h1>
+    <div class="seal">XIII ЗУУН</div>
+
+    <div class="content">
+        <p>Тэнгэр ивээж, газар түшсэн энэ өдрийн мэндийг айлтгая.</p>
+
+        <p>
+            Их уулсын сүр хүчийг биеэр мэдэрч, салхины шивнээтэй зэрэгцэн
+            алхах хувь тохиол ийнхүү айсуй.
+        </p>
+
+        <p class="highlight">
+            Гүнж танд итгэлт илчээрээ дамжуулан энэхүү урилгыг илгээв.
+        </p>
+
+        <div class="mountain">🏔 <strong>Богд ууланд хамтдаа алхахыг хүсэн захидал илгээв</strong> 🏔</div>
+
+        <p>
+            Хэрвээ энэхүү урилгыг зөвшөөрвөөс  
+            илчид хариу мэдэгдэж,  
+            <strong>Ханхүү Гончигсум руу DM бичихийг айлтган хүсье.</strong>
+        </p>
+    </div>
+
+    <button class="accept" onclick="acceptInvite()">УРИЛГЫГ ХҮЛЭЭН АВАХ</button>
+
+    <div class="footer">
+        XIII зууны их ордноос<br>
+        Итгэлт илч
+    </div>
+
+    <div class="wax">Ханхүүн захидал</div>
+</div>
+
+<div class="messenger" id="messenger">
+    <div class="horse">🐎</div>
+</div>
+
+<div class="mountains"></div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_7b0c7c98ae.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openInvite() {
+    document.querySelector('.cover').style.display = 'none';
+    document.getElementById('scroll').classList.add('open');
+    document.getElementById('music').play();
+}
+
+function acceptInvite() {
+    const messenger = document.getElementById("messenger");
+    const scroll = document.getElementById("scroll");
+
+    messenger.style.display = "block";
+    scroll.classList.add("shake");
+
+    setTimeout(() => {
+        alert(
+          "🐎 Илч морин дэл дээрээс айлтгав:\n\n" +
+          "2026 оны 2-р сарын 7-нд\n" +
+          "Богд ууланд уулзацгаая.\n\n" +
+          "Хэрвээ урилгыг зөвшөөрсөн бол\n" +
+          "ханхүү руу DM бичээрэй гэж хүсье."
+        );
+        scroll.classList.remove("shake");
+    }, 1700);
+}
+</script>
+
+</body>
+</html>
